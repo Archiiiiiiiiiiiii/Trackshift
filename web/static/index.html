@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TrackShift</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="icon" href="/logo.svg" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <span class="brand"
+          ><img src="/logo.svg" alt="" width="34" height="34" />TrackShift</span
+        >
+        <nav aria-label="Hauptmenü">
+          <button data-tab="start">Übersicht</button
+          ><button data-tab="review">Prüfung <b id="count">0</b></button
+          ><button data-tab="history">Verlauf</button
+          ><button data-tab="config">Einstellungen</button>
+        </nav>
+        <span id="online">Verbinde …</span>
+      </div>
+    </header>
+    <main>
+      <section id="start">
+        <div class="line">
+          <h1>Quellen auswählen</h1>
+          <div id="mode" class="seg">
+            <button data-mode="series" class="active">Serie</button
+            ><button data-mode="movie">Film</button>
+          </div>
+        </div>
+        <p class="intro" id="intro"></p>
+        <div class="sources">
+          <button data-pick="A">
+            <span class="tag">A</span
+            ><span
+              ><strong>Video in hoher Auflösung</strong
+              ><small id="sourceA">Ordner auswählen</small></span
+            ><i>›</i>
+          </button>
+          <button data-pick="B">
+            <span class="tag">B</span
+            ><span
+              ><strong>Deutscher Ton</strong
+              ><small id="sourceB">Ordner auswählen</small></span
+            ><i>›</i>
+          </button>
+        </div>
+        <div class="line">
+          <h2>Warteschlange</h2>
+          <span id="summary"></span>
+        </div>
+        <div id="progress"></div>
+        <div id="queue"></div>
+      </section>
+      <section id="review" hidden>
+        <h1>Prüfung</h1>
+        <p class="intro">
+          Diese Aufträge benötigen eine Entscheidung. Die übrigen laufen weiter.
+        </p>
+        <div id="issues"></div>
+      </section>
+      <section id="history" hidden>
+        <div class="line">
+          <h1>Verlauf</h1>
+          <span id="usage"></span>
+        </div>
+        <p class="intro">
+          Originale bleiben bis zur ausdrücklichen Löschfreigabe im Archiv.
+        </p>
+        <div id="done"></div>
+      </section>
+      <section id="config" hidden>
+        <h1>Einstellungen</h1>
+        <form id="settings"></form>
+      </section>
+    </main>
+    <dialog id="dialog">
+      <div class="line">
+        <h2 id="modalTitle"></h2>
+        <button id="close" aria-label="Schließen">×</button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+*.sqlite*
+*.db*
+*.partial
+*.mkv
+*.mp4
+*.test
+*.exe
+/trackshift
+/bin/
+/config/
+/media/
+*.log

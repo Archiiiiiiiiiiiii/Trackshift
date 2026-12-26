@@ -1,0 +1,33 @@
+services:
+  trackshift:
+    build: .
+    image: ${TS_IMAGE:-trackshift:local}
+    user: "${PUID:-1000}:${PGID:-1000}"
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 60s
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${PORT:-8080}:8080"
+    environment:
+      TZ: "${TZ:-Europe/Berlin}"
+      TS_PASSWORD: "${TS_PASSWORD:?Bitte TS_PASSWORD in .env setzen}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: "${CPUS:-2.0}"
+    mem_limit: "${RAM:-1g}"
+    pids_limit: 256
+    tmpfs:
+      - /tmp:size=64m,mode=1777,noexec,nosuid
+    volumes:
+      - ${HOST_CONFIG:?}:/config
+      - ${HOST_A:?}:/media/a
+      - ${HOST_B:?}:/media/b
+      - ${HOST_SERIES:?}:/media/series
+      - ${HOST_MOVIES:?}:/media/movies
+      - ${HOST_ARCHIVE:?}:/media/archive
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
